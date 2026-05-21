@@ -1,0 +1,188 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{min-height:700px;background:#0a1428;font-family:var(--font-sans)}
+.page{display:none}.page.active{display:block}
+.pub-bg{background:linear-gradient(160deg,#0d1b3e 0%,#0a1428 60%,#112244 100%);min-height:700px}
+.hdr{background:#0d1b3e;border-bottom:1px solid rgba(240,180,41,.2);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.hdr-title{font-size:15px;font-weight:500;color:#F0B429}
+.hdr-sub{font-size:11px;color:rgba(240,180,41,.5);margin-top:1px}
+.logout-btn{background:rgba(240,180,41,.12);border:0.5px solid rgba(240,180,41,.3);color:#F0B429;padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer}
+.content{padding:16px;background:#0a1428;min-height:600px}
+.card{background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card-title{font-size:14px;font-weight:500;color:#F0B429;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.btn{border:0.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.primary{background:#F0B429;color:#0d1b3e;border-color:#F0B429;font-weight:500}
+.btn.sm{padding:3px 8px;font-size:11px}
+.btn.ghost{background:transparent;border:0.5px solid rgba(240,180,41,.3);color:#F0B429}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.tag.green{background:rgba(74,222,128,.15);color:#4ade80;border:0.5px solid rgba(74,222,128,.3)}
+.tag.red{background:rgba(248,113,113,.15);color:#f87171;border:0.5px solid rgba(248,113,113,.3)}
+.tag.amber{background:rgba(240,180,41,.15);color:#F0B429;border:0.5px solid rgba(240,180,41,.3)}
+.inp{width:100%;border:0.5px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 12px;font-size:14px;background:rgba(255,255,255,.07);color:#fff;outline:none}
+.inp:focus{border-color:#F0B429}
+.inp::placeholder{color:rgba(255,255,255,.3)}
+.sep{border:none;border-top:0.5px solid rgba(255,255,255,.08);margin:12px 0}
+.match-block{border:0.5px solid rgba(255,255,255,.1);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.match-hdr{background:rgba(13,27,62,.9);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid rgba(240,180,41,.15)}
+.mht{color:#F0B429;font-size:13px;font-weight:500}
+.match-body{padding:12px 14px;background:rgba(255,255,255,.02)}
+.standings-row{display:grid;grid-template-columns:28px 1fr 40px 40px 46px;align-items:center;gap:6px;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,.07);font-size:13px}
+.standings-row:last-child{border-bottom:none}
+.rank{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;background:rgba(255,255,255,.08);color:rgba(255,255,255,.4)}
+.rank.r1{background:#F0B429;color:#0d1b3e}
+.rank.r2{background:#9ca3af;color:#1f2937}
+.rank.r3{background:#b45309;color:#fff}
+.score-inp{width:54px;text-align:center;border:0.5px solid rgba(255,255,255,.2);border-radius:8px;padding:6px;font-size:17px;font-weight:500;background:rgba(255,255,255,.07);color:#fff;outline:none}
+.score-inp:focus{border-color:#F0B429}
+.tab-bar{display:flex;gap:2px;margin-bottom:14px;border-bottom:0.5px solid rgba(255,255,255,.1)}
+.tab{padding:8px 12px;font-size:13px;cursor:pointer;border:none;background:none;color:rgba(255,255,255,.4);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.active{color:#F0B429;font-weight:500;border-bottom:2px solid #F0B429}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.bi{padding:9px 12px;border-radius:8px;margin-bottom:6px;font-size:13px}
+.bi .bn{font-weight:500}
+.bi .bd{font-size:11px;opacity:.65;margin-top:2px}
+.sel{flex:1;border:0.5px solid rgba(255,255,255,.15);border-radius:8px;padding:5px 8px;font-size:13px;background:#1a2d50;color:#fff;outline:none}
+.sel:focus{border-color:#F0B429}
+.sl{font-size:11px;font-weight:500;color:rgba(255,255,255,.35);letter-spacing:.06em;text-transform:uppercase;margin:12px 0 7px}
+.pball{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.alert-box{background:rgba(226,75,74,.1);border:0.5px solid rgba(226,75,74,.3);border-radius:8px;padding:8px 12px;font-size:12px;color:#f87171;margin-bottom:8px}
+.ok-box{background:rgba(74,222,128,.08);border:0.5px solid rgba(74,222,128,.2);border-radius:8px;padding:8px 12px;font-size:12px;color:#4ade80;margin-bottom:8px}
+</style>
+
+<div class="app" id="app">
+
+<div class="page active" id="page-login">
+<div class="pub-bg" style="padding:0 0 30px">
+  <div style="text-align:center;padding:32px 20px 20px">
+    <div style="font-size:22px;font-weight:500;color:#F0B429;margin-bottom:4px">Tournoi de la Pentecôte</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.4)">Massalia Volley · 4 v 4 · 6 équipes</div>
+  </div>
+  <div style="padding:0 16px;max-width:440px;margin:0 auto">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-trophy" aria-hidden="true"></i> Classement général</div>
+      <div style="display:grid;grid-template-columns:26px 1fr 36px 36px 44px;gap:5px;padding:0 0 5px;border-bottom:0.5px solid rgba(255,255,255,.08);margin-bottom:4px">
+        <div style="font-size:10px;color:rgba(255,255,255,.25)">#</div><div style="font-size:10px;color:rgba(255,255,255,.25)">Équipe</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.25);text-align:center">V/D</div><div style="font-size:10px;color:rgba(255,255,255,.25);text-align:center">Pts</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.25);text-align:center">GA</div>
+      </div>
+      <div id="home-standings"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-info-circle" aria-hidden="true"></i> Règles</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);line-height:1.75">
+        <p style="margin-bottom:6px">Matchs <span style="color:#F0B429;font-weight:500">4 contre 4</span> · Max <span style="color:#F0B429;font-weight:500">2 matchs par joueur</span></p>
+        <p style="margin-bottom:6px"><span style="color:#F0B429;font-weight:500">Jour 1</span> — 3 matchs/équipe · 3 rounds simultanés</p>
+        <p style="margin-bottom:8px"><span style="color:#F0B429;font-weight:500">Jour 2</span> — 2 matchs/équipe · 2 rounds simultanés</p>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;justify-content:space-between;padding:5px 9px;background:rgba(74,222,128,.07);border-radius:6px;border:0.5px solid rgba(74,222,128,.15)"><span style="color:rgba(255,255,255,.6)">Victoire</span><span style="color:#4ade80;font-weight:500">+3 pts</span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 9px;background:rgba(240,180,41,.07);border-radius:6px;border:0.5px solid rgba(240,180,41,.15)"><span style="color:rgba(255,255,255,.6)">Victoire écart > 5 pts</span><span style="color:#F0B429;font-weight:500">+4 pts</span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 9px;background:rgba(255,255,255,.04);border-radius:6px;border:0.5px solid rgba(255,255,255,.08)"><span style="color:rgba(255,255,255,.4)">Défaite</span><span style="color:rgba(255,255,255,.35);font-weight:500">+1 pt</span></div>
+        </div>
+      </div>
+      <div class="sep"></div>
+      <div style="font-size:13px;font-weight:500;color:#F0B429;margin-bottom:6px"><i class="ti ti-cards"></i> Bonus & Malus</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:8px">Avant chaque match, chaque équipe tire au sort <span style="color:#F0B429;font-weight:500">2 papiers</span> pour pimenter la rencontre — <span style="color:#4ade80">bonus</span>, <span style="color:#f87171">malus</span> ou <span style="color:#60a5fa">jokers</span>.</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);padding:6px 9px;background:rgba(96,165,250,.07);border-radius:6px;border:0.5px solid rgba(96,165,250,.15);margin-bottom:8px">
+        <span style="color:#60a5fa;font-weight:500">Jokers</span> = 1 seul échange &nbsp;·&nbsp; <span style="color:#4ade80;font-weight:500">Bonus</span> & <span style="color:#f87171;font-weight:500">malus</span> = 2 échanges suivants
+      </div>
+      <button class="btn ghost sm" id="bonus-toggle-btn" style="width:100%" onclick="toggleBonus()">Voir tous les bonus & malus <i class="ti ti-chevron-down"></i></button>
+      <div id="bonus-detail" style="display:none;margin-top:10px">
+        <div class="sl">Bonus actifs (2 échanges)</div>
+        <div class="bi" style="background:rgba(74,222,128,.07);border:0.5px solid rgba(74,222,128,.15)"><div class="bn" style="color:#4ade80">Point en 2 touches = ×2</div><div class="bd" style="color:rgba(255,255,255,.4)">Si le point est marqué en 2 touches max, il compte double</div></div>
+        <div class="bi" style="background:rgba(74,222,128,.07);border:0.5px solid rgba(74,222,128,.15)"><div class="bn" style="color:#4ade80">Capitaine marque = ×2</div><div class="bd" style="color:rgba(255,255,255,.4)">Si le capitaine marque, le point compte double</div></div>
+        <div class="bi" style="background:rgba(74,222,128,.07);border:0.5px solid rgba(74,222,128,.15)"><div class="bn" style="color:#4ade80">Défense du pied + point = ×2</div><div class="bd" style="color:rgba(255,255,255,.4)">Si défense du pied puis point gagné, il compte double</div></div>
+        <div class="bi" style="background:rgba(74,222,128,.07);border:0.5px solid rgba(74,222,128,.15)"><div class="bn" style="color:#4ade80">Gagner le prochain échange = ×2</div><div class="bd" style="color:rgba(255,255,255,.4)">Le prochain échange gagné compte double</div></div>
+        <div class="sl">Jokers (1 seul échange)</div>
+        <div class="bi" style="background:rgba(96,165,250,.07);border:0.5px solid rgba(96,165,250,.15)"><div class="bn" style="color:#60a5fa">Balle à remettre</div><div class="bd" style="color:rgba(255,255,255,.4)">Le dernier échange est annulé et rejoué · 1 seule utilisation</div></div>
+        <div class="bi" style="background:rgba(96,165,250,.07);border:0.5px solid rgba(96,165,250,.15)"><div class="bn" style="color:#60a5fa">Récupération du service</div><div class="bd" style="color:rgba(255,255,255,.4)">Récupère le service immédiatement · 1 seule utilisation</div></div>
+        <div class="sl">Malus adversaire (2 prochains points)</div>
+        <div class="bi" style="background:rgba(248,113,113,.07);border:0.5px solid rgba(248,113,113,.15)"><div class="bn" style="color:#f87171">Un joueur ne peut pas attaquer</div><div class="bd" style="color:rgba(255,255,255,.4)">Désigner un joueur adverse qui ne peut plus attaquer</div></div>
+        <div class="bi" style="background:rgba(248,113,113,.07);border:0.5px solid rgba(248,113,113,.15)"><div class="bn" style="color:#f87171">Interdiction de smasher</div><div class="bd" style="color:rgba(255,255,255,.4)">L'adversaire ne peut pas smasher</div></div>
+        <div class="bi" style="background:rgba(248,113,113,.07);border:0.5px solid rgba(248,113,113,.15)"><div class="bn" style="color:#f87171">Passe en manchette obligatoire</div><div class="bd" style="color:rgba(255,255,255,.4)">Toutes les passes adverses doivent être en manchette</div></div>
+        <div class="bi" style="background:rgba(248,113,113,.07);border:0.5px solid rgba(248,113,113,.15)"><div class="bn" style="color:#f87171">Interdiction de sauter</div><div class="bd" style="color:rgba(255,255,255,.4)">L'adversaire ne peut pas sauter</div></div>
+        <div class="bi" style="background:rgba(248,113,113,.07);border:0.5px solid rgba(248,113,113,.15)"><div class="bn" style="color:#f87171">Main faible obligatoire</div><div class="bd" style="color:rgba(255,255,255,.4)">L'adversaire joue main faible</div></div>
+        <button class="btn ghost sm" style="width:100%;margin-top:4px" onclick="toggleBonus()">Réduire <i class="ti ti-chevron-up"></i></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-lock" aria-hidden="true"></i> Accès équipe / admin</div>
+      <div style="position:relative">
+        <input class="inp" id="code-inp" type="password" placeholder="Code confidentiel" style="letter-spacing:3px;padding-right:44px">
+        <button onclick="toggleEye()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,.4);font-size:18px;padding:0"><i class="ti ti-eye" id="eye-icon"></i></button>
+      </div>
+      <div style="color:#f87171;font-size:12px;margin-top:6px;display:none" id="login-err"><i class="ti ti-alert-circle"></i> Code incorrect</div>
+      <button class="btn primary" style="width:100%;margin-top:10px" onclick="doLogin()"><i class="ti ti-arrow-right"></i> Accéder</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="page" id="page-team">
+  <div class="hdr"><div><div class="hdr-title" id="team-hdr-title">Mon équipe</div><div class="hdr-sub">Max 2 matchs par joueur</div></div><button class="logout-btn" onclick="goLogin()"><i class="ti ti-logout"></i> Quitter</button></div>
+  <div class="content">
+    <div class="tab-bar"><button class="tab active" onclick="teamTab('matchs')">Mes matchs</button><button class="tab" onclick="teamTab('joueurs')">Joueurs</button></div>
+    <div class="tab-panel active" id="team-matchs"></div>
+    <div class="tab-panel" id="team-joueurs"><div class="card"><div class="card-title"><i class="ti ti-users" aria-hidden="true"></i> Disponibilité</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:10px">Vert = dispo · Amber = 1/2 · Rouge = max</div><div id="team-players-list"></div></div></div>
+  </div>
+</div>
+
+<div class="page" id="page-admin">
+  <div class="hdr"><div><div class="hdr-title"><i class="ti ti-shield" aria-hidden="true"></i> Administration</div><div class="hdr-sub">Vue complète · Tournoi de la Pentecôte</div></div><button class="logout-btn" onclick="goLogin()"><i class="ti ti-logout"></i> Quitter</button></div>
+  <div class="content">
+    <div class="tab-bar"><button class="tab active" onclick="adminTab('scores')">Scores</button><button class="tab" onclick="adminTab('classement')">Classement</button><button class="tab" onclick="adminTab('compositions')">Compositions</button></div>
+    <div class="tab-panel active" id="admin-scores">
+      <div style="display:flex;gap:6px;margin-bottom:12px"><button class="btn" id="adm-db1" onclick="admDay(1)" style="border-bottom:2px solid #F0B429;color:#F0B429;font-weight:500">Jour 1</button><button class="btn" id="adm-db2" onclick="admDay(2)">Jour 2</button></div>
+      <div id="admin-matches-list"></div>
+    </div>
+    <div class="tab-panel" id="admin-classement">
+      <div class="card"><div class="card-title"><i class="ti ti-trophy" aria-hidden="true"></i> Classement</div>
+        <div style="display:grid;grid-template-columns:28px 1fr 40px 40px 46px;gap:6px;padding:0 0 6px;border-bottom:0.5px solid rgba(255,255,255,.08);margin-bottom:4px">
+          <div style="font-size:10px;color:rgba(255,255,255,.25)">#</div><div style="font-size:10px;color:rgba(255,255,255,.25)">Équipe</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.25);text-align:center">V/D</div><div style="font-size:10px;color:rgba(255,255,255,.25);text-align:center">Pts</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.25);text-align:center">GA</div>
+        </div><div id="admin-standings"></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="admin-compositions"><div id="admin-alerts"></div><div id="admin-compo-list"></div></div>
+  </div>
+</div>
+</div>
+
+<script>
+const CODES={'DOUNIA#74':{role:'team',team:0},'MAXANCE#31':{role:'team',team:1},'MEVA#58':{role:'team',team:2},'MICHEL#92':{role:'team',team:3},'RIYAD#47':{role:'team',team:4},'ROXANE#63':{role:'team',team:5},'ADMIN@2025':{role:'admin'}};
+const TEAMS=['Team Dounia','Team Maxance','Team Meva','Team Michel','Team Riyad','Team Roxane'];
+const PLAYERS=[['Mina Harbech','Vincent Martinez','Azedine Djafer','Dounia Boubaaya','Patrice Mazona','Laurine Dupuis','Yoan Lagrange','Louis Graux','Kenza Drouin Bonnefoy','Téo Paredeise','Djouneidi Rachidi','Abdoulaye Diallo'],['Natalia César Ruiz','Yanis Garnier','Inès Djaafri','Damien Steffen','Maxance Pfalz','Nahel Oulmou','Morgane Longuet','Hugo Chamousset','Wissam Kessiri','Julien Renoulet','Juliette Siguret','Loan Verdavaine'],['Enrico Tablada','Arnaud Beltra','Cécile Rosenzwey','Marieva Faure','Martin Queniart','Océane Gravier','Thomas Guilhaume','Loulou Pora','Leonard Baehni','Mathys Roulette','Anis Bentaleb','Lola Crosas'],['Michel Heitekava','Maxim Gasnier','Oanh Trebillod','Tom Gallon','Ishak Boussa','Elodie Anson','Maëline Bonvalet','Othman Waeterloos','Jordan Nana Wembo','Bastien Granchi','Rémi Aimeur','Faustine Fromont'],['Elias El Harafi-Recours','Philippe Roussel','Agathe Eyssartier','Zoheir Douence','Meriem Chikhaoui','Angele Lhermie','Aldo Cherici','Evan Pelazza','Justine Fezay','Riyad Kherraf','Basile Cottereau','Ange Boehm'],['Rachel Reboh','Roxane Campocasso','Tiphaine Souron','Nina Luminet','Unsal Kadri','Samir Ali Saïd','Armand Krol','Carl Oberhauser','Léa Garnier','Melina Dubal','Mathys Grauer','Elie Karam']];
+const SCHEDULE={1:[{a:0,b:1},{a:2,b:3},{a:4,b:5},{a:0,b:2},{a:1,b:4},{a:3,b:5},{a:0,b:3},{a:1,b:5},{a:2,b:4}],2:[{a:0,b:4},{a:1,b:3},{a:2,b:5},{a:0,b:5},{a:1,b:2},{a:3,b:4}]};
+let state={scores:{},compositions:{},currentRole:null,currentTeam:null,adminDay:1};
+function init(){[1,2].forEach(d=>SCHEDULE[d].forEach((_,i)=>{const k=`${d}-${i}`;if(!state.scores[k])state.scores[k]={a:'',b:''};if(!state.compositions[k])state.compositions[k]={a:[],b:[]};}));}
+init();
+function calcPts(sa,sb){const a=parseInt(sa)||0,b=parseInt(sb)||0;if(sa===''||sb==='')return null;let pA,pB;const d=Math.abs(a-b);if(a>b){pA=d>5?4:3;pB=1;}else if(b>a){pB=d>5?4:3;pA=1;}else{pA=1;pB=1;}return{pA,pB};}
+function getStandings(){const pts=Array(6).fill(0),wins=Array(6).fill(0),losses=Array(6).fill(0),ga=Array(6).fill(0);[1,2].forEach(d=>SCHEDULE[d].forEach((m,i)=>{const s=state.scores[`${d}-${i}`];if(!s||s.a===''||s.b==='')return;const r=calcPts(s.a,s.b);if(!r)return;pts[m.a]+=r.pA;pts[m.b]+=r.pB;ga[m.a]+=(parseInt(s.a)||0)-(parseInt(s.b)||0);ga[m.b]+=(parseInt(s.b)||0)-(parseInt(s.a)||0);if(parseInt(s.a)>parseInt(s.b)){wins[m.a]++;losses[m.b]++;}else if(parseInt(s.b)>parseInt(s.a)){wins[m.b]++;losses[m.a]++;}}));return TEAMS.map((t,i)=>({i,t,pts:pts[i],wins:wins[i],losses:losses[i],ga:ga[i]})).sort((a,b)=>b.pts-a.pts||b.ga-a.ga);}
+function playerMatchCount(){const c=PLAYERS.map(pl=>pl.map(()=>0));[1,2].forEach(d=>SCHEDULE[d].forEach((m,i)=>{const comp=state.compositions[`${d}-${i}`];if(!comp)return;(comp.a||[]).forEach(pi=>{if(pi!==null&&pi!==undefined)c[m.a][pi]++;});(comp.b||[]).forEach(pi=>{if(pi!==null&&pi!==undefined)c[m.b][pi]++;});}));return c;}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function goLogin(){state.currentRole=null;state.currentTeam=null;showPage('page-login');document.getElementById('code-inp').value='';document.getElementById('login-err').style.display='none';renderHomeStandings();}
+function toggleEye(){const i=document.getElementById('code-inp'),ic=document.getElementById('eye-icon');if(i.type==='password'){i.type='text';ic.className='ti ti-eye-off';}else{i.type='password';ic.className='ti ti-eye';}}
+function toggleBonus(){const d=document.getElementById('bonus-detail'),b=document.getElementById('bonus-toggle-btn');if(d.style.display==='none'){d.style.display='block';b.style.display='none';}else{d.style.display='none';b.style.display='block';}}
+function doLogin(){const code=document.getElementById('code-inp').value.trim().toUpperCase();const access=CODES[code];if(!access){document.getElementById('login-err').style.display='block';return;}document.getElementById('login-err').style.display='none';state.currentRole=access.role;if(access.role==='team'){state.currentTeam=access.team;renderTeamPage();showPage('page-team');}else{renderAdminPage();showPage('page-admin');}}
+document.getElementById('code-inp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+function renderStandingsList(elId){const rows=getStandings();const el=document.getElementById(elId);if(!rows.some(r=>r.pts>0)){el.innerHTML='<div style="text-align:center;padding:14px;font-size:13px;color:rgba(255,255,255,.3)">Aucun score saisi</div>';return;}el.innerHTML=rows.map((r,rank)=>`<div class="standings-row"><div class="rank ${rank===0?'r1':rank===1?'r2':rank===2?'r3':''}">${rank+1}</div><div style="font-size:13px;font-weight:${rank<3?'500':'400'};color:${rank===0?'#F0B429':'rgba(255,255,255,.75)'}">${r.t}</div><div style="text-align:center;font-size:12px;color:rgba(255,255,255,.35)">${r.wins}/${r.losses}</div><div style="text-align:center;font-size:13px;font-weight:500;color:rgba(255,255,255,.85)">${r.pts}</div><div style="text-align:center;font-size:11px;color:${r.ga>0?'#4ade80':r.ga<0?'#f87171':'rgba(255,255,255,.3)'}">${r.ga>0?'+':''}${r.ga}</div></div>`).join('');}
+function renderHomeStandings(){renderStandingsList('home-standings');}
+function teamTab(name){document.querySelectorAll('#page-team .tab').forEach((t,i)=>t.classList.toggle('active',['matchs','joueurs'][i]===name));document.querySelectorAll('#page-team .tab-panel').forEach((p,i)=>p.classList.toggle('active',i===(name==='matchs'?0:1)));if(name==='matchs')renderTeamMatches();if(name==='joueurs')renderTeamPlayers();}
+function renderTeamPage(){document.getElementById('team-hdr-title').textContent=TEAMS[state.currentTeam];renderTeamMatches();}
+function renderTeamMatches(){
+  const ti=state.currentTeam;const counts=playerMatchCount();let html='';
+  [1,2].forEach(d=>{const dm=SCHEDULE[d].map((m,i)=>({m,i})).filter(({m})=>m.a===ti||m.b===ti);if(!dm.length)return;html+=`<div class="sl">Jour ${d}</div>`;dm.forEach(({m,i})=>{const side=m.a===ti?'a':'b';const opp=side==='a'?m.b:m.a;const k=`${d}-${i}`;const compo=state.compositions[k][side]||[];const mnum=d===1?i+1:i+10;const validated=compo.filter(x=>x!==null&&x!==undefined).length===4;html+=`<div class="match-block"><div class="match-hdr"><span class="mht">Match ${mnum} · vs ${TEAMS[opp]}</span>${validated?'<span style="color:#4ade80;font-size:11px"><i class="ti ti-check"></i> Validé</span>':'<span style="font-size:10px;color:rgba(240,180,41,.4)">À compléter</span>'}</div><div class="match-body"><div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:8px">Sélectionner 4 joueurs</div>`;for(let slot=0;slot<4;slot++){const chosen=compo[slot]!==undefined&&compo[slot]!==null?compo[slot]:null;const cnt=chosen!==null?counts[ti][chosen]:0;html+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="font-size:12px;color:rgba(255,255,255,.25);min-width:20px">J${slot+1}</div><select class="sel" onchange="setPlayer('${k}','${side}',${slot},this.value)"><option value="">— Choisir —</option>`;PLAYERS[ti].forEach((name,pi)=>{const c=counts[ti][pi];const ao=compo.some((x,si)=>x===pi&&si!==slot);const maxed=c>=2&&chosen!==pi;html+=`<option value="${pi}" ${chosen===pi?'selected':''} ${ao||maxed?'disabled':''} style="color:${maxed?'#f87171':'inherit'}">${name}${maxed?' ✗':c===1&&!maxed?' (1/2)':''}</option>`;});html+=`</select>${chosen!==null?`<span class="tag ${cnt>=2?'red':cnt===1?'amber':'green'}">${cnt>=2?'Max':cnt===1?'1/2':'Ok'}</span>`:''}</div>`;}html+=`<div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn ${validated?'primary':'ghost'}" onclick="validateCompo('${k}','${side}')">${validated?'<i class="ti ti-check"></i> Validé':'Valider'}</button></div></div></div>`;});});
+  document.getElementById('team-matchs').innerHTML=html||'<div style="padding:20px;text-align:center;color:rgba(255,255,255,.3)">Aucun match</div>';}
+function setPlayer(k,side,slot,val){if(!state.compositions[k])state.compositions[k]={a:[],b:[]};if(!state.compositions[k][side])state.compositions[k][side]=[];state.compositions[k][side][slot]=val===''?null:parseInt(val);renderTeamMatches();}
+function validateCompo(k,side){const c=state.compositions[k][side]||[];if(c.filter(x=>x!==null&&x!==undefined).length<4){alert('Sélectionne 4 joueurs avant de valider.');return;}renderTeamMatches();renderTeamPlayers();}
+function renderTeamPlayers(){const ti=state.currentTeam;const counts=playerMatchCount();document.getElementById('team-players-list').innerHTML=PLAYERS[ti].map((name,pi)=>{const cnt=counts[ti][pi];const rem=2-cnt;return`<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid rgba(255,255,255,.06)"><div class="pball" style="background:${cnt>=2?'rgba(248,113,113,.2)':cnt===1?'rgba(240,180,41,.18)':'rgba(74,222,128,.12)'};color:${cnt>=2?'#f87171':cnt===1?'#F0B429':'#4ade80'}">${cnt}/2</div><div style="flex:1;font-size:13px;color:rgba(255,255,255,.75)">${name}</div><span class="tag ${cnt>=2?'red':cnt===1?'amber':'green'}">${cnt>=2?'Complet':rem===2?'Disponible':'1 restant'}</span></div>`;}).join('');}
+function adminTab(name){const tabs=['scores','classement','compositions'];document.querySelectorAll('#page-admin .tab').forEach((t,i)=>t.classList.toggle('active',tabs[i]===name));document.querySelectorAll('#page-admin .tab-panel').forEach((p,i)=>p.classList.toggle('active',['admin-scores','admin-classement','admin-compositions'][i]===`admin-${name}`));if(name==='classement')renderStandingsList('admin-standings');if(name==='compositions')renderAdminCompo();if(name==='scores')renderAdminScores();}
+function admDay(d){state.adminDay=d;['adm-db1','adm-db2'].forEach((id,i)=>{const el=document.getElementById(id);const on=d===i+1;el.style.borderBottom=on?'2px solid #F0B429':'none';el.style.color=on?'#F0B429':'';el.style.fontWeight=on?'500':'400';});renderAdminScores();}
+function renderAdminScores(){const d=state.adminDay;document.getElementById('admin-matches-list').innerHTML=SCHEDULE[d].map((m,i)=>{const k=`${d}-${i}`;const s=state.scores[k];const mnum=d===1?i+1:i+10;const r=s.a!==''&&s.b!==''?calcPts(s.a,s.b):null;return`<div class="match-block"><div class="match-hdr"><span class="mht">Match ${mnum} · ${TEAMS[m.a]} vs ${TEAMS[m.b]}</span></div><div class="match-body"><div style="display:flex;align-items:center;gap:12px;justify-content:center"><div style="text-align:center"><div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:4px">${TEAMS[m.a]}</div><input class="score-inp" type="number" min="0" max="99" value="${s.a}" placeholder="-" oninput="setScore('${k}','a',this.value)"></div><div style="font-size:20px;color:rgba(255,255,255,.15)">–</div><div style="text-align:center"><div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:4px">${TEAMS[m.b]}</div><input class="score-inp" type="number" min="0" max="99" value="${s.b}" placeholder="-" oninput="setScore('${k}','b',this.value)"></div></div>${r?`<div style="text-align:center;margin-top:10px;font-size:12px;color:rgba(255,255,255,.4)">${TEAMS[m.a]} <strong style="color:#4ade80">+${r.pA}</strong> · ${TEAMS[m.b]} <strong style="color:#4ade80">+${r.pB}</strong></div>`:''}</div></div>`;}).join('');}
+function setScore(k,side,val){state.scores[k][side]=val;renderAdminScores();renderStandingsList('admin-standings');renderHomeStandings();}
+function renderAdminCompo(){const counts=playerMatchCount();const over=[];TEAMS.forEach((t,ti)=>PLAYERS[ti].forEach((name,pi)=>{if(counts[ti][pi]>2)over.push(`${name} (${t}) — ${counts[ti][pi]} matchs`);}));document.getElementById('admin-alerts').innerHTML=over.length?`<div class="alert-box"><strong><i class="ti ti-alert-triangle"></i> ${over.length} joueur(s) dépassent 2 matchs :</strong><ul style="margin-top:4px;padding-left:16px">${over.map(s=>`<li>${s}</li>`).join('')}</ul></div>`:`<div class="ok-box"><i class="ti ti-check"></i> Toutes les compositions respectent la limite de 2 matchs</div>`;document.getElementById('admin-compo-list').innerHTML=TEAMS.map((team,ti)=>{let mh='';[1,2].forEach(d=>SCHEDULE[d].forEach((m,i)=>{if(m.a!==ti&&m.b!==ti)return;const side=m.a===ti?'a':'b';const opp=side==='a'?m.b:m.a;const k=`${d}-${i}`;const compo=state.compositions[k][side]||[];const mnum=d===1?i+1:i+10;const filled=compo.filter(x=>x!==null&&x!==undefined);const names=filled.map(pi=>PLAYERS[ti][pi]);const validated=filled.length===4;const hasOver=filled.some(pi=>counts[ti][pi]>2);mh+=`<div style="padding:7px 0;border-bottom:0.5px solid rgba(255,255,255,.06)"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.65)">J${d} · M${mnum} — vs ${TEAMS[opp]}</div><div style="display:flex;gap:4px">${hasOver?'<span class="tag red"><i class="ti ti-alert-triangle"></i> Dépassement</span>':''}<span class="tag ${validated?'green':'amber'}">${validated?'<i class="ti ti-check"></i> Validée':`${filled.length}/4`}</span></div></div><div style="font-size:12px;color:rgba(255,255,255,.35);margin-top:2px">${names.length?names.map(n=>`<span style="background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px;margin-right:3px">${n}</span>`).join(''):'Non définie'}</div></div>`;}));return`<div class="card"><div class="card-title"><i class="ti ti-users" aria-hidden="true"></i> ${team}</div>${mh}</div>`;}).join('');}
+function renderAdminPage(){renderAdminScores();renderStandingsList('admin-standings');}
+renderHomeStandings();
+</script>
